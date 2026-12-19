@@ -797,8 +797,9 @@ internal class TrieNode<E>(
         }
         // element is directly in buffer
         if (element == buffer[cellIndex]) return this
+        val newNode = moveElementToNode(cellIndex, elementHash, element, shift, mutator.ownership)
         mutator.size++
-        return moveElementToNode(cellIndex, elementHash, element, shift, mutator.ownership)
+        return newNode
     }
 
     fun remove(elementHash: Int, element: E, shift: Int): TrieNode<E> {

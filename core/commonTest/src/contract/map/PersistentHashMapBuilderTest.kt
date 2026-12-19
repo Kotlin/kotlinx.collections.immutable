@@ -23,6 +23,31 @@ class PersistentHashMapBuilderTest {
     private val sibling = IntWrapper(3, 1 shl 30)
 
     @Test
+    fun `put does not change size when hashing a stored key throws`() {
+        val stored = object {
+            var failHash = false
+            override fun hashCode(): Int {
+                check(!failHash)
+                return 0
+            }
+        }
+        val key = IntWrapper(2, 32)
+        val builder = persistentHashMapOf<Any, String>(stored to "a").builder()
+        val iterator = builder.keys.iterator()
+
+        stored.failHash = true
+        assertFailsWith<IllegalStateException> { builder[key] = "b" }
+        stored.failHash = false
+
+        assertEquals(1, builder.size)
+        assertSame(stored, iterator.next())
+        assertEquals(listOf(stored), builder.keys.toList())
+        builder[key] = "b"
+        assertEquals(2, builder.build().size)
+        assertEquals("b", builder[key])
+    }
+
+    @Test
     fun `should correctly iterate after removing integer key and promotion colliding key during iteration`() {
         val removedKey = 0
         val map: PersistentHashMap<Int, String> =

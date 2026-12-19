@@ -12,6 +12,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 class PersistentHashSetBuilderTest {
@@ -20,6 +21,31 @@ class PersistentHashSetBuilderTest {
     private val a2 = IntWrapper(2, 0)
     private val a3 = IntWrapper(4, 0)
     private val sibling = IntWrapper(3, 1 shl 30)
+
+    @Test
+    fun `add does not change size when hashing a stored element throws`() {
+        val stored = object {
+            var failHash = false
+            override fun hashCode(): Int {
+                check(!failHash)
+                return 0
+            }
+        }
+        val element = IntWrapper(2, 32)
+        val builder = persistentHashSetOf<Any>(stored).builder()
+        val iterator = builder.iterator()
+
+        stored.failHash = true
+        assertFailsWith<IllegalStateException> { builder.add(element) }
+        stored.failHash = false
+
+        assertEquals(1, builder.size)
+        assertSame(stored, iterator.next())
+        assertEquals(listOf(stored), builder.toList())
+        assertTrue(builder.add(element))
+        assertEquals(2, builder.build().size)
+        assertTrue(element in builder)
+    }
 
     @Test
     fun `should correctly iterate after removing integer element`() {
