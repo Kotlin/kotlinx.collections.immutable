@@ -28,4 +28,4 @@ For AI-assisted reports:
 
 ## Security Updates
 
-Information about disclosed and fixed vulnerabilities is available on the [JetBrains Fixed Security Issues](https://www.jetbrains.com/privacy-security/issues-fixed/?product=Kotlinx.serialization) page.
+Information about disclosed and fixed vulnerabilities is available on the [JetBrains Fixed Security Issues](https://www.jetbrains.com/privacy-security/issues-fixed/) page.
