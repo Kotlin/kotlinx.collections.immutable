@@ -800,8 +800,9 @@ internal class TrieNode<K, V>(
 
                 return mutableUpdateValueAtIndex(keyIndex, value, mutator)
             }
+            val newNode = mutableMoveEntryToNode(keyIndex, keyPositionMask, keyHash, key, value, shift, mutator.ownership)
             mutator.size++
-            return mutableMoveEntryToNode(keyIndex, keyPositionMask, keyHash, key, value, shift, mutator.ownership)
+            return newNode
         }
         if (hasNodeAt(keyPositionMask)) { // key is in node
             val nodeIndex = nodeIndex(keyPositionMask)
