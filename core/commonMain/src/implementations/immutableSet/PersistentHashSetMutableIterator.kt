@@ -66,7 +66,7 @@ internal class PersistentHashSetMutableIterator<E>(private val builder: Persiste
 
     private fun checkNextWasInvoked() {
         if (!nextWasInvoked)
-            throw IllegalStateException()
+            throw IllegalStateException("Call next() before remove().")
     }
 
     private fun checkForComodification() {

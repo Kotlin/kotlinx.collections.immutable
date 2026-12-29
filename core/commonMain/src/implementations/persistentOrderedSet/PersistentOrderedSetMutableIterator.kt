@@ -31,7 +31,7 @@ internal class PersistentOrderedSetMutableIterator<E>(private val builder: Persi
 
     private fun checkNextWasInvoked() {
         if (!nextWasInvoked)
-            throw IllegalStateException()
+            throw IllegalStateException("Call next() before remove().")
     }
 
     private fun checkForComodification() {

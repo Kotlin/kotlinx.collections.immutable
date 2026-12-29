@@ -107,7 +107,7 @@ internal class PersistentVectorMutableIterator<T>(
 
     override fun remove() {
         checkForComodification()
-        checkHasIterated()
+        checkHasIterated("remove()")
 
         builder.removeAt(lastIteratedIndex)
         if (lastIteratedIndex < index) index = lastIteratedIndex
@@ -116,7 +116,7 @@ internal class PersistentVectorMutableIterator<T>(
 
     override fun set(element: T) {
         checkForComodification()
-        checkHasIterated()
+        checkHasIterated("set()")
 
         builder[lastIteratedIndex] = element
 
@@ -129,8 +129,8 @@ internal class PersistentVectorMutableIterator<T>(
             throw ConcurrentModificationException()
     }
 
-    private fun checkHasIterated() {
+    private fun checkHasIterated(operation: String) {
         if (lastIteratedIndex == -1)
-            throw IllegalStateException()
+            throw IllegalStateException("Call next() or previous() before $operation.")
     }
 }
