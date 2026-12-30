@@ -53,7 +53,7 @@ internal open class PersistentOrderedMapBuilderLinksIterator<K, V>(
 
     private fun checkNextWasInvoked() {
         if (!nextWasInvoked)
-            throw IllegalStateException()
+            throw IllegalStateException("Call next() before remove().")
     }
 
     private fun checkForComodification() {

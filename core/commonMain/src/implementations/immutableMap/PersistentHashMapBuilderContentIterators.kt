@@ -140,7 +140,7 @@ internal open class PersistentHashMapBuilderBaseIterator<K, V, T>(
 
     private fun checkNextWasInvoked() {
         if (!nextWasInvoked)
-            throw IllegalStateException()
+            throw IllegalStateException("Call next() before remove().")
     }
 
     private fun checkForComodification() {
